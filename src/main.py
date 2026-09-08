@@ -12,18 +12,34 @@ def mostrar_menu():
     print()
 
 
+def iniciar_traducao():
+    print("\nVocê escolheu Iniciar Tradução.")
+
+
+def configuracoes():
+    print("\nVocê escolheu Configurações.")
+
+
+def historico():
+    print("\nVocê escolheu Histórico.")
+
+
+def sobre():
+    print("\nVocê escolheu Sobre.")
+
+
 def processar_opcao(opcao):
     if opcao == "1":
-        print("\nVocê escolheu Iniciar Tradução.")
+        iniciar_traducao()
 
     elif opcao == "2":
-        print("\nVocê escolheu Configurações.")
+        configuracoes()
 
     elif opcao == "3":
-        print("\nVocê escolheu Histórico.")
+        historico()
 
     elif opcao == "4":
-        print("\nVocê escolheu Sobre.")
+        sobre()
 
     elif opcao == "5":
         print("\nEncerrando o programa...")
