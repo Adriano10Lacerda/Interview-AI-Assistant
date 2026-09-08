@@ -12,6 +12,26 @@ def mostrar_menu():
     print()
 
 
+def processar_opcao(opcao):
+    if opcao == "1":
+        print("\nVocê escolheu Iniciar Tradução.")
+
+    elif opcao == "2":
+        print("\nVocê escolheu Configurações.")
+
+    elif opcao == "3":
+        print("\nVocê escolheu Histórico.")
+
+    elif opcao == "4":
+        print("\nVocê escolheu Sobre.")
+
+    elif opcao == "5":
+        print("\nEncerrando o programa...")
+
+    else:
+        print("\nOpção Inválida!")
+
+
 def main():
     opcao = "0"
 
@@ -20,23 +40,7 @@ def main():
 
         opcao = input("Escolha uma opção: ")
 
-        if opcao == "1":
-            print("\nVocê escolheu Iniciar Tradução.")
-
-        elif opcao == "2":
-            print("\nVocê escolheu Configurações.")
-
-        elif opcao == "3":
-            print("\nVocê escolheu Histórico.")
-
-        elif opcao == "4":
-            print("\nVocê escolheu Sobre.")
-
-        elif opcao == "5":
-            print("\nEncerrando o programa...")
-
-        else:
-            print("\nOpção Inválida!")
+        processar_opcao(opcao)
 
 
 if __name__ == "__main__":
