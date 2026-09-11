@@ -1,3 +1,7 @@
+from src.modules.audio.capture import capturar_audio
+from src.modules.transcription.transcriber import transcrever_audio
+
+
 def mostrar_menu():
     print("=" * 45)
     print("    Interview AI Assistant")
@@ -13,7 +17,40 @@ def mostrar_menu():
 
 
 def iniciar_traducao():
-    print("\nVocê escolheu Iniciar Tradução.")
+    print()
+    print("=" * 60)
+    print("INICIANDO TRADUÇÃO")
+    print("=" * 60)
+    print()
+
+    try:
+        # 1. Captura o áudio pelo microfone
+        arquivo_audio = capturar_audio()
+
+        # 2. Transcreve o áudio
+        texto = transcrever_audio(arquivo_audio)
+
+        # 3. Mostra o resultado final
+        print("=" * 60)
+        print("RESULTADO FINAL")
+        print("=" * 60)
+        print()
+
+        print("Pergunta identificada:")
+        print()
+        print(texto)
+        print()
+
+        print("=" * 60)
+
+    except Exception as erro:
+        print()
+        print("=" * 60)
+        print("ERRO DURANTE O PROCESSAMENTO")
+        print("=" * 60)
+        print()
+        print(erro)
+        print()
 
 
 def configuracoes():

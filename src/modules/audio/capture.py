@@ -3,20 +3,27 @@ import wave
 
 
 DEVICE_ID = 9
-DURACAO = 5
+DURACAO = 10
 ARQUIVO = "teste_audio.wav"
 SAMPLE_RATE = 48000
 CANAIS = 1
+SAMPLE_WIDTH = 2
 
 
 def capturar_audio():
-    print("=" * 60)
-    print("TESTE DE CAPTURA DE ÁUDIO")
-    print("=" * 60)
+    """
+    Captura áudio do microfone e salva em um arquivo WAV.
+    """
 
+    print("=" * 60)
+    print("CAPTURA DE ÁUDIO")
+    print("=" * 60)
     print()
+
     print(f"Dispositivo: {DEVICE_ID}")
     print(f"Duração: {DURACAO} segundos")
+    print(f"Sample Rate: {SAMPLE_RATE} Hz")
+    print(f"Canais: {CANAIS}")
     print()
 
     print("Preparando captura...")
@@ -35,13 +42,15 @@ def capturar_audio():
 
     with wave.open(ARQUIVO, "wb") as arquivo:
         arquivo.setnchannels(CANAIS)
-        arquivo.setsampwidth(2)
+        arquivo.setsampwidth(SAMPLE_WIDTH)
         arquivo.setframerate(SAMPLE_RATE)
         arquivo.writeframes(audio.tobytes())
 
     print()
     print(f"Áudio salvo em: {ARQUIVO}")
     print("Captura finalizada.")
+
+    return ARQUIVO
 
 
 if __name__ == "__main__":

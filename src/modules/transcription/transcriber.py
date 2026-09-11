@@ -1,40 +1,58 @@
 from faster_whisper import WhisperModel
 
 
-MODELO = "small"
+MODELO = "medium"
+IDIOMA = "en"
+DEVICE = "cpu"
+COMPUTE_TYPE = "int8"
+BEAM_SIZE = 5
+
+
+def carregar_modelo():
+    """
+    Carrega o modelo Faster-Whisper.
+    """
+
+    print("Carregando modelo de transcrição...")
+    print(f"Modelo: {MODELO}")
+    print()
+
+    modelo = WhisperModel(
+        MODELO,
+        device=DEVICE,
+        compute_type=COMPUTE_TYPE
+    )
+
+    print("Modelo de transcrição carregado.")
+    print()
+
+    return modelo
+
+
+modelo = carregar_modelo()
 
 
 def transcrever_audio(caminho_audio):
     """
     Transcreve um arquivo de áudio usando
-    o modelo Faster-Whisper localmente.
+    o modelo Faster-Whisper carregado.
     """
 
     print("=" * 60)
-    print("TRANSCRIÇÃO LOCAL DE ÁUDIO")
+    print("TRANSCRIÇÃO DE ÁUDIO")
     print("=" * 60)
     print()
     print(f"Arquivo: {caminho_audio}")
-    print(f"Modelo: {MODELO}")
-    print()
-    print("Carregando modelo...")
+    print(f"Idioma: {IDIOMA}")
     print()
 
-    modelo = WhisperModel(
-        MODELO,
-        device="cpu",
-        compute_type="int8"
-    )
-
-    print("Modelo carregado.")
-    print()
     print("Iniciando transcrição...")
     print()
 
     segmentos, informacoes = modelo.transcribe(
-    caminho_audio,
-    beam_size=5
-
+        caminho_audio,
+        language=IDIOMA,
+        beam_size=BEAM_SIZE
     )
 
     textos = []
@@ -56,7 +74,7 @@ def transcrever_audio(caminho_audio):
 
 
 if __name__ == "__main__":
-    arquivo_teste = "teste_loopback.wav"
+    arquivo_teste = "teste_audio.wav"
 
     try:
         transcrever_audio(arquivo_teste)
