@@ -1,5 +1,11 @@
 from src.modules.audio.capture import capturar_audio
+from src.modules.audio.loopback import iniciar_captura_loopback
 from src.modules.transcription.transcriber import transcrever_audio
+from src.modules.translation.translator import traduzir_texto
+from src.modules.answer.answer_generator import (
+    gerar_respostas,
+    exibir_respostas
+)
 
 
 def mostrar_menu():
@@ -16,6 +22,40 @@ def mostrar_menu():
     print()
 
 
+def escolher_fonte_audio():
+    """
+    Permite escolher a fonte de áudio utilizada
+    pelo assistente.
+    """
+
+    while True:
+        print()
+        print("=" * 45)
+        print("FONTE DE ÁUDIO")
+        print("=" * 45)
+        print()
+
+        print("1 - Microfone")
+        print("2 - Áudio do sistema (Loopback)")
+        print("3 - Voltar")
+        print()
+
+        opcao = input("Escolha uma opção: ")
+
+        if opcao == "1":
+            return capturar_audio()
+
+        elif opcao == "2":
+            return iniciar_captura_loopback()
+
+        elif opcao == "3":
+            return None
+
+        else:
+            print()
+            print("Opção inválida!")
+
+
 def iniciar_traducao():
     print()
     print("=" * 60)
@@ -24,13 +64,23 @@ def iniciar_traducao():
     print()
 
     try:
-        # 1. Captura o áudio pelo microfone
-        arquivo_audio = capturar_audio()
+        # 1. Escolhe e captura a fonte de áudio
+        arquivo_audio = escolher_fonte_audio()
+
+        # Usuário escolheu voltar
+        if arquivo_audio is None:
+            return
 
         # 2. Transcreve o áudio
-        texto = transcrever_audio(arquivo_audio)
+        texto_original = transcrever_audio(arquivo_audio)
 
-        # 3. Mostra o resultado final
+        # 3. Traduz o texto para português
+        texto_traduzido = traduzir_texto(texto_original)
+
+        # 4. Gera possíveis respostas
+        respostas = gerar_respostas(texto_original)
+
+        # 5. Mostra o resultado final
         print("=" * 60)
         print("RESULTADO FINAL")
         print("=" * 60)
@@ -38,10 +88,19 @@ def iniciar_traducao():
 
         print("Pergunta identificada:")
         print()
-        print(texto)
+        print(texto_original)
         print()
 
-        print("=" * 60)
+        print("Tradução:")
+        print()
+        print(texto_traduzido)
+        print()
+
+        # 6. Mostra as possíveis respostas
+        exibir_respostas(
+            texto_original,
+            respostas
+        )
 
     except Exception as erro:
         print()
